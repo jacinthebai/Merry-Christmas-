@@ -1,0 +1,85 @@
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞照片魔法工坊</title>
+    <meta name="description" content="给你的照片加上可爱的圣诞帽和唯美的飞雪效果，一键生成节日专属头像！">
+    <meta name="keywords" content="圣诞, 照片编辑器, 圣诞帽, 下雪效果, 节日头像">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.js"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <!-- Google Font for a playful look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&amp;display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @layer theme {
+        :root {
+            --primary-color: #D42426; /* Christmas Red */
+            --secondary-color: #165B33; /* Christmas Green */
+            --accent-color: #F8B229; /* Gold/Yellow */
+            --bg-color: #F0F7F4; /* Snowy White/Mint */
+            --text-color: #2D3748;
+            --card-bg: #FFFFFF;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2;
+        }
+        .btn-secondary {
+            @apply bg-[var(--secondary-color)] text-white px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2;
+        }
+        .btn-outline {
+            @apply border-2 border-[var(--primary-color)] text-[var(--primary-color)] px-6 py-3 rounded-full font-bold hover:bg-red-50 transition-all flex items-center justify-center gap-2;
+        }
+        .card {
+            @apply bg-[var(--card-bg)] rounded-3xl shadow-xl p-6 border-4 border-white;
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            @apply appearance-none w-6 h-6 rounded-full bg-[var(--primary-color)] cursor-pointer shadow-md;
+        }
+        
+        .hat-option {
+            @apply border-2 border-transparent hover:border-[var(--primary-color)] rounded-lg p-1 cursor-pointer transition-all;
+        }
+        .hat-option.active {
+            @apply border-[var(--primary-color)] bg-red-50;
+        }
+    }
+    </style>
+    <meta name="twitter:title" content="圣诞照片魔法工坊">
+    <meta name="twitter:description" content="给你的照片加上可爱的圣诞帽和唯美的飞雪效果，一键生成节日专属头像！">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="utils/imageUtils.js"></script>
+    <script type="text/babel" src="utils/snowEffect.js"></script>
+    <script type="text/babel" src="utils/hatDrawer.js"></script>
+    <script type="text/babel" src="utils/faceDetection.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/HatSelector.js"></script>
+    <script type="text/babel" src="components/EditorCanvas.js"></script>
+    <script type="text/babel" src="components/Controls.js"></script>
+    <script type="text/babel" src="app.js"></script>
+
+</body>
+
+</html>
